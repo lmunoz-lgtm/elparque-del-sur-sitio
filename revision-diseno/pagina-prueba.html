@@ -1,0 +1,283 @@
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+.ep{--sage:#74837f;--deep:#56645f;--deeper:#3f4b48;--ink:#25272a;--soft:#4c5553;--paper:#fff;--line:#dfe5e2;--wa:#25d366;font:17px/1.65 Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow-x:clip}
+.ep *,.ep *::before,.ep *::after{box-sizing:border-box;min-width:0}
+.ep h1,.ep h2,.ep h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.1;margin:0 0 .5em;letter-spacing:0;text-transform:none;color:inherit}
+.ep h2{font-size:clamp(32px,4.6vw,56px)}
+.ep h3{font-size:clamp(21px,2vw,24px)}
+.ep p{margin:0 0 1em;max-width:62ch}
+.ep a{color:inherit}
+.ep img{max-width:100%;height:auto;display:block}
+.ep .w{max-width:1180px;margin:0 auto;padding:0 24px}
+.ep section{padding:clamp(64px,9vw,120px) 0;scroll-margin-top:70px}
+.ep :focus-visible{outline:3px solid #f2b45a;outline-offset:3px}
+.ep .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px/1.2 Montserrat,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s cubic-bezier(.32,.72,0,1),background .2s}
+.ep .btn:active{transform:scale(.98)}
+.ep .b-light{background:#fff;color:var(--deeper)}.ep .b-light:hover{background:#eef2f0}
+.ep .b-line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85)}.ep .b-line:hover{background:rgba(255,255,255,.12)}
+.ep .b-dark{background:var(--deeper);color:#fff}.ep .b-dark:hover{background:var(--ink)}
+.ep .b-wa{background:var(--wa);color:#0b2b17}.ep .b-wa:hover{background:#1fbd5a}
+.ep .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.ep .ico{width:18px;height:18px;flex:none}
+
+/* cabecera */
+.ep-head{position:absolute;inset:0 0 auto;z-index:20;color:#fff}
+.ep-head .w{display:flex;align-items:center;gap:28px;padding-top:18px;padding-bottom:18px;max-width:1320px}
+.ep-logo{margin-right:auto;display:block}.ep-logo img{width:78px}
+.ep-nav{display:flex;align-items:center;gap:28px;font-size:14px;font-weight:500}
+.ep-nav a{text-decoration:none;padding:12px 0}
+.ep-nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.ep-menu{display:none;width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);background:transparent;color:#fff;cursor:pointer;align-items:center;justify-content:center}
+@media(max-width:860px){
+ .ep-menu{display:inline-flex}
+ .ep-nav{position:fixed;inset:0;background:rgba(40,49,47,.97);flex-direction:column;justify-content:center;gap:10px;font:400 30px "Playfair Display",serif;opacity:0;visibility:hidden;transition:opacity .3s}
+ .ep-nav.open{opacity:1;visibility:visible}
+ .ep-nav .btn{margin-top:18px;font-size:16px}
+ .ep-close{position:absolute;top:20px;right:24px}
+}
+@media(min-width:861px){.ep-close{display:none!important}}
+
+/* portada */
+.ep-hero{position:relative;min-height:100svh;display:flex;flex-direction:column;color:#fff;background:#2b3533 url(https://elparquepv.cl/wp-content/uploads/2026/07/Mesa-de-trabajo-4-80.jpg) 55% center/cover}
+.ep-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,26,24,.6) 0%,rgba(20,26,24,.12) 32%,rgba(20,26,24,.25) 55%,rgba(20,26,24,.82) 100%)}
+.ep-hero>*{position:relative}
+.ep-hero .in{margin-top:auto;padding-bottom:40px;padding-top:140px}
+.ep-tag{font:italic 400 clamp(18px,2vw,22px) "Playfair Display",serif;margin-bottom:14px;color:#eef3f0}
+.ep-hero h1{font-size:clamp(38px,6vw,76px);max-width:15ch;color:#fff;margin-bottom:18px}
+.ep-hero p{font-size:clamp(16px,1.6vw,19px);color:#eef3f0;max-width:52ch;margin-bottom:28px}
+.ep-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--deep)}
+.ep-facts div{padding:20px 24px;border-left:1px solid rgba(255,255,255,.18);font-size:14px;color:#e6ece9}
+.ep-facts div:first-child{border-left:0}
+.ep-facts b{display:block;font:600 19px/1.2 "Playfair Display",serif;color:#fff;margin-bottom:2px}
+@media(max-width:760px){.ep-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.ep-facts div:nth-child(3){border-left:0}.ep-facts div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.18)}}
+
+/* intro */
+.ep-intro{background:var(--deep) url(https://elparquepv.cl/wp-content/uploads/2026/06/El-parque-refujio-consolidado-80.jpg) left bottom/auto 100% no-repeat;color:#fff}
+.ep-intro .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.ep-intro .t{grid-column:2}
+.ep-intro h2{font-size:clamp(28px,3.4vw,42px);font-weight:400;color:#fff}
+.ep-intro p{color:#eef3f0}
+@media(max-width:860px){.ep-intro{background-size:auto 45%}.ep-intro .w{grid-template-columns:minmax(0,1fr)}.ep-intro .t{grid-column:1;padding-bottom:180px}}
+
+/* habitar */
+.ep-hab{position:relative}
+.ep-hab::after{content:"";position:absolute;top:0;right:0;width:min(42vw,520px);aspect-ratio:1024/1165;background:url(https://elparquepv.cl/wp-content/uploads/2026/07/Mesa-de-trabajo-5-copia-4.png) right top/contain no-repeat;opacity:.55;pointer-events:none}
+.ep-hab .w{position:relative;z-index:1}
+.ep-hab h2{color:var(--deep);max-width:11ch}
+.ep-hab .lead{font-style:italic;font-weight:500;font-size:19px}
+.ep-gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(120px,16vw,210px);gap:8px;margin-top:48px}
+.ep-gal a{display:block;overflow:hidden;border-radius:4px;background:var(--sage)}
+.ep-gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.32,.72,0,1)}
+.ep-gal a:hover img{transform:scale(1.04)}
+.ep-gal a:nth-child(1){grid-column:span 3;grid-row:span 2}
+.ep-gal a:nth-child(2){grid-column:span 3}
+.ep-gal a:nth-child(3),.ep-gal a:nth-child(4),.ep-gal a:nth-child(5){grid-column:span 1}
+.ep-gal a:nth-child(3){grid-column:span 1}
+.ep-gal a:nth-child(n+6){grid-column:span 2}
+@media(max-width:700px){.ep-gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}.ep-gal a:nth-child(n){grid-column:span 1;grid-row:span 1}.ep-gal a:nth-child(1){grid-column:span 2;grid-row:span 2}}
+
+/* bosque */
+.ep-forest{position:relative;color:#fff;background:#2b3533 url(https://elparquepv.cl/wp-content/uploads/2026/06/Mesa-de-trabajo-6-80.jpg) center/cover;min-height:620px;display:flex;align-items:center}
+.ep-forest::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,26,24,.05) 20%,rgba(20,26,24,.78) 70%)}
+.ep-forest .w{position:relative;width:100%;display:flex;justify-content:flex-end}
+.ep-forest .t{max-width:500px}
+.ep-forest h2{font-size:clamp(28px,3.2vw,40px);color:#fff}
+.ep-forest p{color:#f1f5f3}
+@media(max-width:760px){.ep-forest::before{background:linear-gradient(180deg,rgba(20,26,24,.2),rgba(20,26,24,.82) 45%)}.ep-forest{align-items:flex-end}}
+
+/* beneficios */
+.ep-ben h2{color:var(--deep);max-width:16ch}
+.ep-ben .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.ep-ben .grid div{background:var(--deep);color:#fff;padding:28px 24px;border-radius:6px}
+.ep-ben .grid h3{color:#fff;margin-bottom:10px}
+.ep-ben .grid p{font-size:16px;color:#eef3f0;margin:0}
+@media(max-width:960px){.ep-ben .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ep-ben .grid{grid-template-columns:minmax(0,1fr)}}
+.ep-ben .sk{height:clamp(120px,18vw,240px);margin-top:-40px;background:url(https://elparquepv.cl/wp-content/uploads/2026/06/Mesa-de-trabajo-6-copia-2-80.jpg) center bottom/cover;opacity:.35;position:relative;z-index:-1}
+
+/* parcelas */
+.ep-par{background:var(--deep);color:#fff}
+.ep-par .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:40px}
+.ep-par h2{color:#fff;margin:0}
+.ep-par .top p{color:#eef3f0;margin:0}
+.ep-map{background:#f3efe4;border-radius:6px;padding:clamp(10px,2vw,22px)}
+.ep-par .data{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:0;margin-top:24px;border-top:1px solid rgba(255,255,255,.25);border-bottom:1px solid rgba(255,255,255,.25)}
+.ep-par .data div{padding:22px 20px 22px 0;font-size:14px;color:#e2e9e6}
+.ep-par .data b{display:block;font:600 26px/1.15 "Playfair Display",serif;color:#fff}
+.ep-par .data .ctas{align-items:center;padding-right:0}
+.ep-tbd{display:inline-block;border:1.5px dashed rgba(255,255,255,.8);border-radius:6px;padding:0 10px;font:500 14px/1.9 Montserrat,sans-serif;color:#fff}
+.ep-quote{font:italic 400 clamp(22px,2.4vw,30px)/1.35 "Playfair Display",serif;text-align:center;max-width:30ch;margin:64px auto 0;color:#fff}
+@media(max-width:860px){.ep-par .top{grid-template-columns:minmax(0,1fr)}.ep-par .data{grid-template-columns:minmax(0,1fr)}.ep-par .data div{border-bottom:1px solid rgba(255,255,255,.15)}}
+
+/* casas */
+.ep-casas .sk{height:clamp(200px,34vw,460px);background:url(https://elparquepv.cl/wp-content/uploads/2026/06/Mesa-de-trabajo-6-copia-1024x482.png) left bottom/contain no-repeat}
+.ep-casas .t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:24px}
+.ep-casas h2{color:var(--deep)}
+.ep-casas .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:40px 0 28px}
+.ep-casas .cards div{aspect-ratio:4/3;border:1.5px dashed #9aa7a3;border-radius:6px;display:flex;align-items:flex-end;padding:14px;font-size:14px;color:var(--soft);background:#f4f6f5}
+.ep-casas .cards b{display:block;font:600 18px "Playfair Display",serif;color:var(--ink)}
+@media(max-width:860px){.ep-casas .t{grid-template-columns:minmax(0,1fr)}.ep-casas .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* contacto */
+.ep-con{background:var(--deep);color:#fff}
+.ep-con .w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.ep-con .ph{border-radius:6px;overflow:hidden;aspect-ratio:324/468;background:url(https://elparquepv.cl/wp-content/uploads/2026/06/Mesa-de-trabajo-7-80.jpg) center/cover}
+.ep-con h2{color:#fff;font-size:clamp(30px,3.6vw,46px)}
+.ep-con p{color:#eef3f0}
+.ep-con .alt{font-size:15px;margin:16px 0 28px;color:#e2e9e6}
+.ep-con .alt a{font-weight:600;color:#fff}
+@media(max-width:860px){.ep-con .w{grid-template-columns:minmax(0,1fr)}.ep-con .ph{aspect-ratio:16/10}}
+/* formulario WPForms dentro de la prueba */
+.ep-con .wpforms-container{margin:0!important}
+.ep-con .wpforms-field-label{color:#fff!important;font:500 15px Montserrat,sans-serif!important;text-align:left!important}
+.ep-con .wpforms-required-label{color:#ffd59a!important}
+.ep-con input:not([type=submit]):not([type=hidden]),.ep-con textarea,.ep-con select{width:100%!important;max-width:100%!important;font:16px Montserrat,sans-serif!important;min-height:48px!important;border-radius:8px!important;border:1.5px solid #c9d3cf!important;background:#fff!important;color:var(--ink)!important;padding:10px 12px!important}
+.ep-con textarea{min-height:110px!important}
+.ep-con .wpforms-field{padding:8px 0!important}
+.ep-con button[type=submit]{min-height:50px!important;padding:0 28px!important;border-radius:999px!important;background:#fff!important;color:var(--deeper)!important;font:600 15px Montserrat,sans-serif!important;border:0!important;text-transform:none!important;letter-spacing:0!important}
+.ep-con .wpforms-confirmation-container-full{background:#eef6f1!important;color:#1f4b37!important;border:0!important;border-radius:8px!important}
+.ep-con label.wpforms-error,.ep-con em.wpforms-error{color:#ffd59a!important}
+
+/* pie */
+.ep-foot{background:var(--ink);color:#d9dfdc;padding:56px 0 110px;font-size:15px}
+.ep-foot .w{display:grid;grid-template-columns:auto 1fr 1fr;gap:40px;align-items:start}
+.ep-foot img{width:70px}
+.ep-foot h3{font-size:18px;color:#fff;margin-bottom:10px}
+.ep-foot a{color:#fff}
+.ep-foot ul{list-style:none;margin:0;padding:0}.ep-foot li{margin:0 0 6px}
+@media(max-width:760px){.ep-foot .w{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:861px){.ep-foot{padding-bottom:56px}}
+
+/* barra móvil */
+.ep-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(37,39,42,.94);backdrop-filter:blur(8px)}
+.ep-bar .btn{min-height:50px;padding:0 10px;font-size:15px}
+@media(max-width:860px){.ep-bar{display:grid}}
+.ep-flag{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:40;background:#f2b45a;color:#25272a;font:600 12px Montserrat,sans-serif;padding:5px 12px;border-radius:999px}
+@media(prefers-reduced-motion:reduce){.ep *{transition:none!important}}
+</style>
+
+<div class="ep" id="ep-top">
+<div class="ep-flag">Página de prueba · no publicada</div>
+
+<header class="ep-head"><div class="w">
+ <a class="ep-logo" href="https://elparquepv.cl/"><img src="https://elparquepv.cl/wp-content/uploads/2026/06/logo.png" alt="El Parque del Sur, inicio" width="132" height="168"></a>
+ <nav class="ep-nav" id="ep-nav" aria-label="Principal">
+  <button class="ep-menu ep-close" type="button" aria-label="Cerrar menú"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <a href="#elparque">El parque</a><a href="#parcelas">Parcelas</a><a href="#casas">Casas</a><a href="#contacto">Contacto</a>
+  <a class="btn b-light" href="#contacto">Agendar visita</a>
+ </nav>
+ <button class="ep-menu ep-open" type="button" aria-label="Abrir menú" aria-controls="ep-nav" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+
+<section class="ep-hero" style="padding:0">
+ <div class="w in">
+  <div class="ep-tag">Donde el bosque se vuelve hogar.</div>
+  <h1>Parcelas entre bosque nativo, a 10 minutos de Puerto Varas</h1>
+  <p>Caminos asfaltados, redes soterradas y fibra óptica en el kilómetro 7 del Camino a Ensenada, con vista a los volcanes Osorno y Calbuco.</p>
+  <div class="ctas"><a class="btn b-light" href="#parcelas">Ver parcelas disponibles</a><a class="btn b-line" href="#contacto">Agendar una caminata</a></div>
+ </div>
+ <div class="ep-facts">
+  <div><b>Km 7</b>Camino a Ensenada</div>
+  <div><b>Asfalto</b>en todos los caminos</div>
+  <div><b>Soterrado</b>luz y servicios</div>
+  <div><b>Fibra óptica</b>para trabajar desde casa</div>
+ </div>
+</section>
+
+<section class="ep-intro" id="elparque"><div class="w"><div class="t">
+ <h2>Un refugio consolidado donde la naturaleza sugiere el ritmo, pero el “qué hacer” lo eliges tú.</h2>
+ <p>A solo 10 minutos de la ciudad, pero en el corazón de lo que siempre imaginaste del sur. Entre bosques y volcanes, el mundo sigue contigo.</p>
+ <a class="btn b-light" href="https://maps.app.goo.gl/9bp7VA2ExJWv1UJL8" target="_blank" rel="noopener">Ver ubicación en Google Maps</a>
+</div></div></section>
+
+<section class="ep-hab"><div class="w">
+ <h2>Habitar el sur es un arte</h2>
+ <p class="lead">Vivir en el sur es mucho más que un cambio de barrio; es una elección de vida.</p>
+ <p>Es aprender a disfrutar del sonido de la lluvia sobre el tejado, es caminar entre coigües centenarios y dejar que la vista se pierda en la inmensidad de los volcanes Osorno y Calbuco.</p>
+ <div class="ep-gal" id="ep-gal"></div>
+</div></section>
+
+<section class="ep-forest"><div class="w"><div class="t">
+ <h2>En El Parque, hemos creado un espacio donde el alto estándar se encuentra con lo silvestre.</h2>
+ <p>Aquí el lujo es la posibilidad de caminar por un sendero privado hasta una laguna al amanecer, o saber que tus hijos crecen en un entorno seguro, respirando aire puro, sin renunciar a la comodidad de la vida moderna.</p>
+ <a class="btn b-light" href="#contacto">Agendar una caminata</a>
+</div></div></section>
+
+<section class="ep-ben" style="padding-bottom:0"><div class="w">
+ <h2>Todo resuelto, para que solo veas el bosque</h2>
+ <p>Podrás disfrutar de Puerto Varas, trabajar conectado con fibra óptica o simplemente vivir el silencio y el paisaje.</p>
+ <div class="grid">
+  <div><h3>Caminos asfaltados</h3><p>Acceso fluido en cualquier época del año, también en pleno invierno.</p></div>
+  <div><h3>Urbanización soterrada</h3><p>Luz y servicios bajo tierra, para que los volcanes sean los únicos protagonistas de tu horizonte.</p></div>
+  <div><h3>Un refugio consolidado</h3><p>No somos una promesa a futuro: somos una comunidad viva y lista para recibirte.</p></div>
+  <div><h3>Fibra óptica</h3><p>Trabaja desde casa conectado con el mundo, sin perder el silencio.</p></div>
+ </div>
+</div><div class="sk" aria-hidden="true"></div></section>
+
+<section class="ep-par" id="parcelas"><div class="w">
+ <div class="top">
+  <h2>Parcelas disponibles</h2>
+  <p>Nuestra parcelación respeta la topografía del terreno. Cada sitio es un lienzo único, protegido por el bosque y conectado por senderos que invitan a explorar.</p>
+ </div>
+ <div class="ep-map"><img src="https://elparquepv.cl/wp-content/uploads/2026/07/MAPA-EL-PARQUE-PV.png" alt="Plano de la parcelación: 48 sitios numerados entre bosque, con caminos interiores, senderos y dos lagunas" width="1024" height="434" loading="lazy"></div>
+ <div class="data">
+  <div><b><span class="ep-tbd">por completar</span></b>parcelas disponibles de 48</div>
+  <div><b><span class="ep-tbd">por completar</span></b>superficie desde (m²)</div>
+  <div><b><span class="ep-tbd">por completar</span></b>valor desde (UF)</div>
+  <div class="ctas"><a class="btn b-light" href="#contacto">Consultar por una parcela</a><a class="btn b-line" href="https://zenital.cl/el-parque/" target="_blank" rel="noopener">Recorrido 360°<span class="screen-reader-text" style="position:absolute;left:-9999px"> (se abre en otra pestaña)</span></a></div>
+ </div>
+ <p class="ep-quote">“Diseñamos pensando en la privacidad de las familias jóvenes y la paz que buscan quienes vienen a establecerse definitivamente.”</p>
+</div></section>
+
+<section class="ep-casas" id="casas" style="padding-top:40px"><div class="sk" aria-hidden="true"></div><div class="w">
+ <div class="t">
+  <h2>Arquitecturas del bosque</h2>
+  <div>
+   <p>Para quienes buscan integrarse a nuestra comunidad de forma inmediata, contamos con cuatro propuestas arquitectónicas ya consolidadas dentro del proyecto. No son solo casas: son interpretaciones del paisaje diseñadas para convivir en armonía con el bosque y los volcanes.</p>
+   <p>Espacios de materiales nobles y luz natural que esperan su primer invierno en el sur.</p>
+  </div>
+ </div>
+ <div class="cards">
+  <div><span><b>Propuesta 1</b>foto o plano por completar</span></div>
+  <div><span><b>Propuesta 2</b>foto o plano por completar</span></div>
+  <div><span><b>Propuesta 3</b>foto o plano por completar</span></div>
+  <div><span><b>Propuesta 4</b>foto o plano por completar</span></div>
+ </div>
+ <a class="btn b-dark" href="#contacto">Consultar por las casas</a>
+</div></section>
+
+<section class="ep-con" id="contacto"><div class="w">
+ <div class="ph" role="img" aria-label="Sendero de madera entre el bosque nativo del parque"></div>
+ <div>
+  <h2>El primer paso es una caminata</h2>
+  <p>No queremos venderte un terreno: queremos invitarte a conocer tu próximo lugar en el mundo. Recorre los senderos, llega a la laguna y siente el aire del Camino a Ensenada. Coordinamos día y hora contigo.</p>
+  <div class="ctas"><a class="btn b-wa" href="https://wa.me/56975582547?text=Hola%2C%20quiero%20agendar%20una%20visita%20a%20El%20Parque%20del%20Sur" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5 0a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.2-.3-.2-.5-.3z"/></svg>Escribir por WhatsApp</a></div>
+  <p class="alt">o llama al <a href="tel:+56975582547">+56 9 7558 2547</a> · escribe a <a href="mailto:contacto@elparquedelsur.cl">contacto@elparquedelsur.cl</a></p>
+  <div id="ep-form-slot"></div>
+ </div>
+</div></section>
+
+<footer class="ep-foot"><div class="w">
+ <img src="https://elparquepv.cl/wp-content/uploads/2026/06/Mesa-de-trabajo-11.png" alt="El Parque del Sur" width="128" height="170" loading="lazy">
+ <div><h3>El Parque del Sur</h3><p>Kilómetro 7, Camino a Ensenada<br>Puerto Varas, Chile</p></div>
+ <div><h3>Contacto</h3><ul><li><a href="https://wa.me/56975582547" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="tel:+56975582547">+56 9 7558 2547</a></li><li><a href="mailto:contacto@elparquedelsur.cl">contacto@elparquedelsur.cl</a></li></ul></div>
+</div></footer>
+
+<div class="ep-bar"><a class="btn b-wa" href="https://wa.me/56975582547?text=Hola%2C%20quiero%20agendar%20una%20visita%20a%20El%20Parque%20del%20Sur" target="_blank" rel="noopener">WhatsApp</a><a class="btn b-light" href="#contacto">Agendar visita</a></div>
+</div>
+
+<script>
+(function(){
+ var U='https://elparquepv.cl/wp-content/uploads/2026/06/';
+ var g=[['El-parque-galeria-3-80.jpg','Laguna que refleja los árboles en otoño'],['El-parque-galeria-9-80.jpg','Volcán Osorno nevado detrás del bosque'],['El-parque-galeria-4-80.jpg','Praderas del parque con el volcán al fondo'],['El-parque-galeria-2-80.jpg','Sendero entre árboles nativos'],['El-parque-galeria-5-80.jpg','Sendero cubierto de hojas en otoño'],['Mesa-de-trabajo-8-80.jpg','Áreas verdes del parque'],['El-parque-galeria-6-80.jpg','Camino asfaltado interior'],['El-parque-galeria-8-80.jpg','Camino interior entre jardines'],['El-parque-galeria-7-80.jpg','Acceso al parque']];
+ var gal=document.getElementById('ep-gal');
+ if(gal){gal.innerHTML=g.map(function(x){return '<a href="'+U+x[0]+'" target="_blank" rel="noopener"><img src="'+U+x[0]+'" alt="'+x[1]+'" loading="lazy"></a>'}).join('')}
+ var nav=document.getElementById('ep-nav'),op=document.querySelector('.ep-open'),cl=document.querySelector('.ep-close');
+ function set(o){nav.classList.toggle('open',o);op.setAttribute('aria-expanded',o);document.documentElement.style.overflow=o?'hidden':''; if(o){cl.focus()}else{op.focus()}}
+ op.addEventListener('click',function(){set(true)});cl.addEventListener('click',function(){set(false)});
+ nav.addEventListener('click',function(e){if(e.target.tagName==='A'&&nav.classList.contains('open'))set(false)});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open'))set(false)});
+ function moveForm(){var f=document.querySelector('.wpforms-container'),s=document.getElementById('ep-form-slot');if(f&&s&&!s.contains(f))s.appendChild(f)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',moveForm);else moveForm();
+})();
+</script>
