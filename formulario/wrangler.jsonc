@@ -1,0 +1,18 @@
+{
+  // Worker que recibe el formulario del sitio y lo envía al correo de contacto.
+  "name": "elparque-formulario",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "send_email": [
+    {
+      "name": "CORREO",
+      "destination_address": "lmunoz@duuo.cl"
+    }
+  ],
+  "vars": {
+    "DESTINO": "lmunoz@duuo.cl",
+    "REMITENTE": "formulario@elparquedelsur.cl",
+    "ORIGENES": "https://elparque-del-sur-sitio.pages.dev,https://elparquepv.cl,https://www.elparquepv.cl,https://elparquedelsur.cl,https://www.elparquedelsur.cl"
+  }
+}
