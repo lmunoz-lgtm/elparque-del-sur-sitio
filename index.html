@@ -191,6 +191,9 @@ textarea{min-height:90px;resize:vertical}
 .err{font-size:13.5px;color:var(--pampa);margin-top:4px}
 .ok{display:none;margin-top:8px;padding:16px 18px;border-radius:4px;background:rgba(210,189,134,.16);color:#fff;font-size:15px}
 .ok.on{display:block}
+.ok.fail{background:rgba(220,90,70,.18)}.ok a{color:#fff;font-weight:600}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.enviar:disabled{opacity:.6;cursor:wait}
 @media(max-width:860px){.con .grid{grid-template-columns:minmax(0,1fr)}.con .ph{position:static;aspect-ratio:16/11}}
 @media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
 
@@ -336,6 +339,7 @@ textarea{min-height:90px;resize:vertical}
   <div class="ctas" style="margin-top:28px"><a class="btn b-wa" href="https://wa.me/56975582547?text=Hola%2C%20quiero%20agendar%20una%20visita%20a%20El%20Parque%20del%20Sur" target="_blank" rel="noopener">Escribir por WhatsApp<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></i></a></div>
   <p class="alt">o llama al <a href="tel:+56975582547">+56 9 7558 2547</a> o escribe a <a href="mailto:contacto@elparquedelsur.cl">contacto@elparquedelsur.cl</a></p>
   <form id="f" novalidate>
+   <div class="hp" aria-hidden="true"><label for="w">Sitio web</label><input id="w" tabindex="-1" autocomplete="off"></div>
    <div><label for="n">Nombre</label><input id="n" autocomplete="name" required><div class="err" id="n-e"></div></div>
    <div><label for="t">Teléfono o WhatsApp</label><input id="t" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678" required><div class="err" id="t-e"></div></div>
    <div><label for="e">Correo (opcional)</label><input id="e" type="email" autocomplete="email"><div class="err" id="e-e"></div></div>
@@ -458,7 +462,13 @@ f.addEventListener('submit',e=>{e.preventDefault();let ok=true;
  chk('n',document.getElementById('n').value.trim().length>1,'Escribe tu nombre para saber cómo llamarte.');
  chk('t',document.getElementById('t').value.replace(/\D/g,'').length>=8,'Escribe un teléfono de al menos 8 dígitos, con o sin +56.');
  const em=document.getElementById('e').value.trim();chk('e',!em||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em),'Revisa el correo: falta la @ o el dominio.');
- if(ok)document.getElementById('ok').classList.add('on')});
+ if(!ok)return;
+ const btn=f.querySelector('.enviar'),okb=document.getElementById('ok');btn.disabled=true;btn.textContent='Enviando…';okb.classList.remove('on','fail');
+ fetch('https://elparque-formulario.lmunoz.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:document.getElementById('n').value,telefono:document.getElementById('t').value,correo:em,visita:document.getElementById('d').value,mensaje:document.getElementById('m').value,web:document.getElementById('w').value})})
+ .then(r=>r.json().then(j=>{if(!r.ok||!j.ok)throw 0}))
+ .then(()=>{okb.textContent='Listo, recibimos tu solicitud. Te escribimos por WhatsApp dentro de 24 horas para coordinar la caminata.';okb.classList.add('on');f.reset()})
+ .catch(()=>{okb.innerHTML='No pudimos enviar tu solicitud. Escríbenos por <a href="https://wa.me/56975582547" target="_blank" rel="noopener">WhatsApp</a> o al +56 9 7558 2547.';okb.classList.add('on','fail')})
+ .finally(()=>{btn.disabled=false;btn.textContent='Enviar'})});
 }
 </script>
 </body>
