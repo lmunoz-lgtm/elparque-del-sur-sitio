@@ -541,8 +541,9 @@ const dots=[...document.querySelectorAll('.dot')];
 
 // dibujos que se trazan con el scroll
 const sk=[...document.querySelectorAll('.volc,.sk')];
-const upd=()=>{const vh=innerHeight;sk.forEach(el=>{const r=el.getBoundingClientRect();let p=rm?1:(vh*.95-r.top)/(vh*.6);p=Math.max(0,Math.min(1,p));el.style.setProperty('--p',p.toFixed(3))})};
-addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);upd();
+const draw=(el,d)=>{if(rm){el.style.setProperty('--p',1);return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/d);el.style.setProperty('--p',(1-Math.pow(1-k,2.2)).toFixed(3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const skio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){skio.unobserve(e.target);draw(e.target,e.target.classList.contains('volc')?2600:1800)}}),{threshold:.15});
+sk.forEach(el=>{el.style.setProperty('--p',0);skio.observe(el)});
 // pines del plano y contador
 const map=document.getElementById('map');
 map.querySelectorAll('.pin').forEach((p,i)=>p.style.setProperty('--d',i));
