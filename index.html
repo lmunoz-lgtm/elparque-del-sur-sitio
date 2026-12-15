@@ -550,9 +550,9 @@ const pn=document.getElementById('pn');
 const count=(el,to)=>{if(rm){el.textContent=to;return}const t0=performance.now(),d=1400;const f=t=>{const k=Math.min(1,(t-t0)/d);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1&&!el.dataset.stop)requestAnimationFrame(f)};requestAnimationFrame(f)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
  if(e.target===map){map.classList.add('show');if(/^\d+$/.test(pn.textContent))count(pn,12)}
- else if(e.target.matches('.facts')){e.target.querySelectorAll('b').forEach(b=>{const m=b.textContent.match(/^(\D*)(\d+)(.*)$/);if(m&&!m[3].startsWith('.')&&!m[3].startsWith(',')){const sp=document.createElement('span');b.textContent='';b.append(m[1],sp,m[3]);count(sp,+m[2])}})}
+
  else e.target.classList.add('vis')}),{threshold:.25});
-io.observe(map);const fa=document.querySelector('.facts');if(fa)io.observe(fa);
+io.observe(map);
 map.addEventListener('click',()=>{pn.dataset.stop=1},{capture:true});
 document.querySelectorAll('.card').forEach((c,i)=>{c.style.setProperty('--d',i%4);io.observe(c)});
 })();
