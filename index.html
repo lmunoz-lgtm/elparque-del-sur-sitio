@@ -96,7 +96,12 @@ section{padding:clamp(80px,12vw,168px) 0}
 .lugar .big em{font-style:italic;color:var(--salviat)}
 .stack{position:relative;padding-bottom:18%}
 .stack .a{width:86%;border-radius:4px}
-.stack .b{position:absolute;right:0;bottom:0;width:44%;border-radius:4px;box-shadow:0 30px 60px -20px rgba(15,22,20,.45);outline:10px solid var(--piedra)}
+.stack .b{position:absolute;right:0;bottom:0;width:44%;border-radius:4px}
+.stack .sf{position:relative;z-index:1;cursor:pointer;transition:transform .7s cubic-bezier(.32,.72,0,1)}
+.stack .sf img{transition:box-shadow .7s cubic-bezier(.32,.72,0,1),outline-color .5s;outline:10px solid transparent;box-shadow:0 10px 30px -20px rgba(15,22,20,.2)}
+.stack .sf.front{z-index:2;transform:scale(1.03)}
+.stack .sf.front img{outline-color:var(--piedra);box-shadow:0 30px 60px -20px rgba(15,22,20,.45)}
+@media(prefers-reduced-motion:reduce){.stack .sf,.stack .sf img{transition:none}}
 .fern{position:absolute;top:-70px;left:-50px;width:120px;opacity:.7;mix-blend-mode:multiply;pointer-events:none}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(64px,9vw,120px);border-top:1px solid var(--line)}
 .facts div{padding:26px 24px 0 0}
@@ -276,8 +281,8 @@ textarea{min-height:90px;resize:vertical}
    <a class="btn b-d" href="https://maps.app.goo.gl/9bp7VA2ExJWv1UJL8" target="_blank" rel="noopener">Ver ubicación<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></i></a>
   </div>
   <div class="stack rv">
-   <div style="display:block;width:86%"><img class="a" src="img/p08-osorno-pradera.jpg" alt="Volcán Osorno nevado detrás del bosque y la pradera" width="800" height="447" style="width:100%"></div>
-   <div style="position:absolute;right:0;bottom:0;width:44%"><img class="b" src="img/p12-pradera-volcan.jpg" alt="Pradera con el volcán entre nubes" width="400" height="554" style="position:static;width:100%"></div>
+   <div class="sf" style="display:block;width:86%"><img class="a" src="img/p08-osorno-pradera.jpg" alt="Volcán Osorno nevado detrás del bosque y la pradera" width="800" height="447" style="width:100%"></div>
+   <div class="sf front" style="position:absolute;right:0;bottom:0;width:44%"><img class="b" src="img/p12-pradera-volcan.jpg" alt="Pradera con el volcán entre nubes" width="400" height="554" style="position:static;width:100%"></div>
   </div>
  </div>
  <div class="facts rv">
@@ -488,6 +493,9 @@ f.addEventListener('submit',e=>{e.preventDefault();let ok=true;
  .catch(()=>{okb.innerHTML='No pudimos enviar tu solicitud. Escríbenos por <a href="https://wa.me/56975582547" target="_blank" rel="noopener">WhatsApp</a> o al +56 9 7558 2547.';okb.classList.add('on','fail')})
  .finally(()=>{btn.disabled=false;btn.textContent='Enviar'})});
 }
+</script>
+<script>
+document.querySelectorAll('.stack .sf').forEach(d=>{const go=()=>{d.parentNode.querySelectorAll('.sf').forEach(o=>o.classList.toggle('front',o===d))};d.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')go()});d.addEventListener('click',go)});
 </script>
 </body>
 </html>
