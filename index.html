@@ -104,7 +104,8 @@ section{padding:clamp(80px,12vw,168px) 0}
 @media(prefers-reduced-motion:reduce){.stack .sf,.stack .sf img{transition:none}}
 .fern{position:absolute;top:-70px;left:-50px;width:120px;opacity:.7;mix-blend-mode:multiply;pointer-events:none}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(64px,9vw,120px);border-top:1px solid var(--line)}
-.facts div{padding:26px 24px 0 0}
+.facts>*{padding:26px 24px 0 0;text-decoration:none;color:inherit}
+.facts a b{transition:color .3s}.facts a:hover b{color:var(--salviat)}
 .facts b{display:block;font:500 clamp(28px,3vw,40px)/1 "Plus Jakarta Sans",sans-serif;margin-bottom:8px}
 .facts span{font-size:14px;color:var(--soft)}
 @media(max-width:860px){.lugar .grid{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.fern{display:none}}
@@ -143,6 +144,7 @@ section{padding:clamp(80px,12vw,168px) 0}
 .ben h2{max-width:14ch;margin-bottom:clamp(160px,22vw,300px)}
 .ben ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.22)}
 .ben li{padding:30px 28px 64px 0}
+.ben .ico{width:30px;height:30px;color:var(--pampa);margin-bottom:18px;display:block}
 .ben li h3{color:#fff;margin-bottom:10px}
 .ben li p{font-size:15px;color:rgba(255,255,255,.78);margin:0}
 .ben .cap{color:rgba(255,255,255,.7);margin:0;padding-bottom:44px}
@@ -153,6 +155,8 @@ section{padding:clamp(80px,12vw,168px) 0}
 .plano .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:44px}
 .plano .head p{margin:0;color:var(--soft)}
 .mapw{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}
+.mapsc{min-width:0}.maphint{display:none}
+@media(max-width:760px){.mapsc{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -20px;padding:0 20px}.mapsc::-webkit-scrollbar{display:none}.mapsc .map{width:820px}.maphint{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft);margin:10px 0 0;position:sticky;left:0}.maphint::before{content:"";width:22px;height:1px;background:currentColor}}
 .map{position:relative;border-radius:4px;overflow:hidden;background:#f3efe4;box-shadow:0 0 0 1px var(--line)}
 .pin{position:absolute;transform:translate(-50%,-50%);width:clamp(28px,2.8vw,36px);height:clamp(28px,2.8vw,36px);border-radius:50%;border:2px solid #fff;background:var(--bosque);color:#fff;font:600 clamp(11.5px,1vw,13px)/1 "Plus Jakarta Sans",sans-serif;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .4s cubic-bezier(.32,.72,0,1),background .3s}
 .pin::after{content:"";position:absolute;inset:-7px}
@@ -163,8 +167,10 @@ section{padding:clamp(80px,12vw,168px) 0}
 .panel .h{font-size:14px;color:rgba(255,255,255,.75);margin:6px 0 22px}
 .panel dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0 0 28px;font-size:14px}
 .panel dt{color:rgba(255,255,255,.6)}.panel dd{margin:0;font-weight:500}
-.enviar{min-height:48px;padding:0 34px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:transparent;color:#fff;font:500 14.5px/1 "Plus Jakarta Sans",sans-serif;cursor:pointer;transition:background .3s,color .3s}
-.enviar:hover{background:#fff;color:var(--bosque)}
+.enviar{min-height:56px;padding:0 48px;border-radius:999px;border:0;background:#fff;color:var(--bosque);font:600 15px/1 "Plus Jakarta Sans",sans-serif;cursor:pointer;transition:background .3s,transform .5s cubic-bezier(.32,.72,0,1)}
+.enviar:active{transform:scale(.98)}
+@media(max-width:760px){.enviar{width:100%}}
+.enviar:hover{background:var(--pampa)}
 .panel .btn{margin-top:auto;align-self:flex-start}
 .pin.roble{background:var(--bosque);color:var(--pampa);border-color:var(--pampa);box-shadow:0 0 0 2px var(--bosque),0 4px 14px rgba(0,0,0,.25)}
 .pin.roble[aria-pressed=true]{background:var(--pampa);color:var(--bosque);border-color:var(--bosque)}
@@ -286,10 +292,10 @@ textarea{min-height:90px;resize:vertical}
   </div>
  </div>
  <div class="facts rv">
-  <div><b>Km 8.2</b><span>Camino a Ensenada</span></div>
+  <a href="#parcelas"><b>12</b><span>parcelas disponibles de 48</span></a>
+  <a href="#parcelas"><b>5.003 m²</b><span>superficie, desde</span></a>
+  <a href="#parcelas"><b>4.300 UF</b><span>valor, desde</span></a>
   <div><b>10 min</b><span>al centro de Puerto Varas</span></div>
-  <div><b>48</b><span>sitios proyectados entre bosque</span></div>
-  <div><b>Fibra</b><span>óptica para trabajar desde casa</span></div>
  </div>
 </div></section>
 
@@ -311,10 +317,10 @@ textarea{min-height:90px;resize:vertical}
 <section class="ben"><div class="w">
  <h2 class="rv">Lo que ya está construido</h2>
  <ul class="rv">
-  <li><h3>Caminos asfaltados</h3><p>Llegas a tu parcela sin barro, también en pleno invierno.</p></li>
-  <li><h3>Redes soterradas</h3><p>La luz y los servicios van bajo tierra, así que ningún poste corta la vista a los volcanes.</p></li>
-  <li><h3>Comunidad viva</h3><p>El parque ya tiene propietarios, gastos comunes administrados y un portal en línea. Compras en un lugar que funciona hoy.</p></li>
-  <li><h3>Fibra óptica</h3><p>Trabajas desde casa con buena conexión y en silencio.</p></li>
+  <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3 5 21M15 3l4 18M12 5v2M12 10v3M12 16v3"/></svg><h3>Caminos asfaltados</h3><p>Llegas a tu parcela sin barro, también en pleno invierno.</p></li>
+  <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9h20"/><path d="M5 9V6M19 9V5"/><path d="M4 15h16M4 19h16" stroke-dasharray="2 3"/><path d="M12 13l2-1.5V17"/></svg><h3>Redes soterradas</h3><p>La luz y los servicios van bajo tierra, así que ningún poste corta la vista a los volcanes.</p></li>
+  <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 9 6l6 5v9H3z"/><path d="M13 9.5 16 7l5 4v9h-6"/><path d="M7 20v-4h4v4"/></svg><h3>Comunidad viva</h3><p>El parque ya tiene propietarios, gastos comunes administrados y un portal en línea. Compras en un lugar que funciona hoy.</p></li>
+  <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0"/><path d="M5.5 12.5a10 10 0 0 1 13 0"/><path d="M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1"/></svg><h3>Fibra óptica</h3><p>Trabajas desde casa con buena conexión y en silencio.</p></li>
  </ul>
  <p class="cap">Atardecer sobre los caminos interiores del parque.</p>
 </div></section>
@@ -325,7 +331,7 @@ textarea{min-height:90px;resize:vertical}
   <p>Cada sitio sigue la forma del terreno, queda rodeado de bosque y se une a los demás por senderos. Toca una parcela disponible para ver su superficie y su valor.</p>
  </div>
  <div class="mapw rv">
-  <div class="map" id="map"><img src="img/plano.jpg" alt="Plano ilustrado de la parcelación: 48 sitios entre bosque, con caminos interiores, senderos y lagunas" width="1600" height="690"></div>
+  <div class="mapsc" id="mapsc"><div class="map" id="map"><img src="img/plano.jpg" alt="Plano ilustrado de la parcelación: 48 sitios entre bosque, con caminos interiores, senderos y lagunas" width="1600" height="690"></div><p class="maphint" aria-hidden="true">Desliza para ver todo el plano</p></div>
   <aside class="panel" aria-live="polite">
    <div class="n" id="pn">12</div>
    <div class="h" id="ph">parcelas disponibles de 48</div>
@@ -497,5 +503,6 @@ f.addEventListener('submit',e=>{e.preventDefault();let ok=true;
 <script>
 document.querySelectorAll('.stack .sf').forEach(d=>{const go=()=>{d.parentNode.querySelectorAll('.sf').forEach(o=>o.classList.toggle('front',o===d))};d.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')go()});d.addEventListener('click',go)});
 </script>
+<script>(()=>{const m=document.getElementById("mapsc");if(m&&m.scrollWidth>m.clientWidth)m.scrollLeft=(m.scrollWidth-m.clientWidth)*.3})();</script>
 </body>
 </html>
