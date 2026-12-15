@@ -200,14 +200,15 @@ textarea{min-height:90px;resize:vertical}
 @media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
 
 /* pie */
-.foot{position:relative;background:var(--salvia) url(img/d-refugio.jpg) left bottom/auto 100% no-repeat;color:#fff;padding:80px 0 120px}
-.foot::before{content:"";position:absolute;inset:0;background:rgba(29,41,37,.32);pointer-events:none}
+.foot{position:relative;background:var(--bosque2) url(img/d-refugio-lineas.png) left bottom/auto 100% no-repeat;color:#fff;padding:88px 0 120px}
 .foot>.w{position:relative}
-.foot .grid{display:grid;grid-template-columns:1fr auto auto;gap:56px;align-items:start}
+.foot .grid{display:grid;grid-template-columns:1fr auto auto;gap:72px;align-items:start}
 .foot .logo img{height:130px}
-.foot h3{font-size:22px;margin-bottom:10px}
-.foot ul{list-style:none;margin:0;padding:0;font-size:15px}.foot li{margin-bottom:6px}
-@media(max-width:760px){.foot .grid{grid-template-columns:minmax(0,1fr)}.foot{background-size:auto 40%;padding-bottom:180px}}
+.foot h3{font-size:15px;font-weight:600;letter-spacing:.01em;color:#c9d1cd;margin-bottom:18px}
+.foot ul{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.5}.foot li{margin-bottom:10px;color:rgba(255,255,255,.92)}
+.foot li a{text-decoration:none;color:#fff;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:2px;transition:background-size .4s cubic-bezier(.32,.72,0,1)}
+.foot li a:hover,.foot li a:focus-visible{background-size:100% 1px}
+@media(max-width:760px){.foot .grid{grid-template-columns:minmax(0,1fr);gap:44px}.foot{background-size:130% auto;padding-bottom:190px}}
 
 /* visor */
 .lb{position:fixed;inset:0;z-index:70;background:rgba(12,18,16,.96);display:none;align-items:center;justify-content:center;flex-direction:column;padding:60px 16px 24px}
