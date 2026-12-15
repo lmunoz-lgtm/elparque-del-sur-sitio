@@ -14,6 +14,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;font:16px/1.7 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--piedra);overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,.facts b,.panel .n{font-variant-numeric:lining-nums}
+p,li{text-wrap:pretty}h1,h2,h3{text-wrap:balance}
 h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:500;line-height:1.05;margin:0 0 .45em;letter-spacing:-.035em}
 h2{font-size:clamp(34px,4.6vw,60px)}
 h3{font-size:clamp(22px,2.2vw,28px);font-weight:600;letter-spacing:-.02em}
@@ -123,10 +124,11 @@ section{padding:clamp(80px,12vw,168px) 0}
 
 /* bosque */
 .bosque{position:relative;color:#fff;min-height:100svh;display:flex;align-items:flex-end;background:var(--bosque) url(img/p04-bosque-otono.jpg) center/cover;background-attachment:fixed}
-.bosque::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,22,20,0) 30%,rgba(15,22,20,.82) 100%)}
+.bosque::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,22,20,.1) 0%,rgba(15,22,20,.55) 40%,rgba(15,22,20,.9) 100%)}
 .bosque .w{position:relative;width:100%}
 .bosque h2{font-size:clamp(36px,5vw,72px);max-width:16ch}
-.bosque p{color:rgba(255,255,255,.88);font-size:18px}
+.bosque p{color:#fff;font-size:18px;max-width:50ch;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.bosque h2{text-shadow:0 2px 18px rgba(0,0,0,.3)}
 @media(max-width:900px){.bosque{background-attachment:scroll}}
 
 /* beneficios */
@@ -138,7 +140,7 @@ section{padding:clamp(80px,12vw,168px) 0}
 .ben li{padding:30px 28px 64px 0}
 .ben li h3{color:#fff;margin-bottom:10px}
 .ben li p{font-size:15px;color:rgba(255,255,255,.78);margin:0}
-.ben .cap{color:rgba(255,255,255,.6);margin:0;padding-bottom:28px}
+.ben .cap{color:rgba(255,255,255,.7);margin:0;padding-bottom:44px}
 @media(max-width:960px){.ben ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.ben ul{grid-template-columns:minmax(0,1fr)}.ben li{padding-bottom:24px}}
 
@@ -147,7 +149,7 @@ section{padding:clamp(80px,12vw,168px) 0}
 .plano .head p{margin:0;color:var(--soft)}
 .mapw{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}
 .map{position:relative;border-radius:4px;overflow:hidden;background:#f3efe4;box-shadow:0 0 0 1px var(--line)}
-.pin{position:absolute;transform:translate(-50%,-50%);width:clamp(26px,2.8vw,36px);height:clamp(26px,2.8vw,36px);border-radius:50%;border:2px solid #fff;background:var(--bosque);color:#fff;font:600 clamp(10.5px,1vw,13px)/1 "Plus Jakarta Sans",sans-serif;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .4s cubic-bezier(.32,.72,0,1),background .3s}
+.pin{position:absolute;transform:translate(-50%,-50%);width:clamp(28px,2.8vw,36px);height:clamp(28px,2.8vw,36px);border-radius:50%;border:2px solid #fff;background:var(--bosque);color:#fff;font:600 clamp(11.5px,1vw,13px)/1 "Plus Jakarta Sans",sans-serif;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .4s cubic-bezier(.32,.72,0,1),background .3s}
 .pin::after{content:"";position:absolute;inset:-7px}
 .pin:hover{transform:translate(-50%,-50%) scale(1.12)}
 .pin[aria-pressed=true]{background:var(--pampa);color:var(--bosque);border-color:var(--bosque)}
@@ -187,7 +189,7 @@ input,select,textarea{width:100%;font:16px "Plus Jakarta Sans",sans-serif;color:
 input:focus,select:focus,textarea:focus{outline:0;border-bottom-color:var(--pampa)}
 select option{color:var(--bosque)}
 textarea{min-height:90px;resize:vertical}
-::placeholder{color:rgba(255,255,255,.4)}
+::placeholder{color:#9aa39f}
 .err{font-size:13.5px;color:var(--pampa);margin-top:4px}
 .ok{display:none;margin-top:8px;padding:16px 18px;border-radius:4px;background:rgba(210,189,134,.16);color:#fff;font-size:15px}
 .ok.on{display:block}
@@ -198,7 +200,9 @@ textarea{min-height:90px;resize:vertical}
 @media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
 
 /* pie */
-.foot{background:var(--salvia) url(img/d-refugio.jpg) left bottom/auto 100% no-repeat;color:#fff;padding:80px 0 120px}
+.foot{position:relative;background:var(--salvia) url(img/d-refugio.jpg) left bottom/auto 100% no-repeat;color:#fff;padding:80px 0 120px}
+.foot::before{content:"";position:absolute;inset:0;background:rgba(29,41,37,.32);pointer-events:none}
+.foot>.w{position:relative}
 .foot .grid{display:grid;grid-template-columns:1fr auto auto;gap:56px;align-items:start}
 .foot .logo img{height:130px}
 .foot h3{font-size:22px;margin-bottom:10px}
@@ -363,7 +367,7 @@ textarea{min-height:90px;resize:vertical}
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visor de fotos">
  <button class="x" type="button" aria-label="Cerrar visor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
  <button class="pv" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button>
- <img id="lbi" src="" alt="">
+ <img id="lbi" src="img/p01-camino-volcan.jpg" alt="" loading="lazy">
  <p id="lbc"></p>
  <button class="nx" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
