@@ -7,11 +7,11 @@
   "send_email": [
     {
       "name": "CORREO",
-      "destination_address": "lmunoz@duuo.cl"
+      "destination_address": "ccp7@hotmail.com"
     }
   ],
   "vars": {
-    "DESTINO": "lmunoz@duuo.cl",
+    "DESTINO": "ccp7@hotmail.com",
     "REMITENTE": "formulario@elparquedelsur.cl",
     "ORIGENES": "https://elparque-del-sur-sitio.pages.dev,https://elparquepv.cl,https://www.elparquepv.cl,https://elparquedelsur.cl,https://www.elparquedelsur.cl"
   }
